@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Icon } from './Icon.jsx';
 import { t } from '../content/copy.js';
 
@@ -112,25 +112,24 @@ export function Thumb({ src, alt = '', fit }) {
 // ---------- ライトボックス ----------
 // 背景クリック・Esc・閉じるボタンで閉じる。表示中は背面のスクロールを止める。
 export function Lightbox({ src, alt = '', onClose }) {
+  const dialog = useRef(null);
   useEffect(() => {
-    const onKey = (e) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKey);
+    const element = dialog.current;
+    element.showModal();
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => {
-      window.removeEventListener('keydown', onKey);
+      element.close();
       document.body.style.overflow = prevOverflow;
     };
-  }, [onClose]);
+  }, []);
 
   return (
-    <div className="lightbox" role="dialog" aria-modal="true" aria-label={alt || t('common.lightbox.label')} onClick={onClose}>
+    <dialog ref={dialog} className="lightbox" aria-label={alt || t('common.lightbox.label')} onCancel={onClose} onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}>
       <img src={src} alt={alt} onClick={(e) => e.stopPropagation()} />
       <button type="button" className="lightbox-close" aria-label={t('common.lightbox.close')} onClick={onClose} autoFocus>
         <Icon.Close width={20} height={20} />
       </button>
-    </div>
+    </dialog>
   );
 }
