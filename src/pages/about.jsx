@@ -1,4 +1,4 @@
-import { Fragment } from 'react';
+import { Fragment, useEffect } from 'react';
 import { Icon } from '../components/Icon.jsx';
 import { Link, SectionHead } from '../components/ui.jsx';
 import { workById } from '../content/loader.js';
@@ -9,8 +9,30 @@ import { HISTORY, INTERESTS, MVV, NOW, NOW_UPDATED, PROFILE } from '../content/s
 const INTEREST_ICONS = { pen: Icon.Pen, play: Icon.Play, box: Icon.Box, chart: Icon.Chart };
 const monthLabel = (ym) => ym.replace('-', '.');
 
+const sections = [
+  ['skills', 'about.skills.link'],
+  ['history', 'about.history.title'],
+  ['principles', 'about.principles.title'],
+];
+
+function focusSection(id) {
+  const section = document.getElementById(`about-${id}`);
+  if (!section) return;
+  section.focus({ preventScroll: true });
+  section.scrollIntoView({ block: 'start' });
+}
+
 export function AboutPage() {
   const mouseWork = workById('handheld-mouse');
+  useEffect(() => {
+    const followLink = () => {
+      const id = new URLSearchParams(window.location.hash.split('?')[1]).get('section');
+      if (sections.some(([key]) => key === id)) focusSection(id);
+    };
+    followLink();
+    window.addEventListener('hashchange', followLink);
+    return () => window.removeEventListener('hashchange', followLink);
+  }, []);
   return (
     <Fragment>
       <header className="intro-band" aria-labelledby="about-title">
@@ -45,9 +67,23 @@ export function AboutPage() {
             </figure>
           )}
         </div>
+        <nav className="wrap about-sections" aria-label="プロフィールの目次">
+          {sections.map(([id, label]) => (
+            <Link key={id} to={`/about?section=${id}`} onNavigate={() => focusSection(id)}>
+              {id === 'skills' && <Icon.Chip />}<C k={label} />
+            </Link>
+          ))}
+        </nav>
       </header>
 
-      <section className="section section-band">
+      <section className="section" id="about-skills" tabIndex={-1}>
+        <div className="wrap">
+          <SectionHead eyebrow={<C k="about.skills.eyebrow" />} title={<C k="about.skills.title" />} note={<C k="about.skills.note" />} />
+          <SkillTree />
+        </div>
+      </section>
+
+      <section className="section section-band" id="about-history" tabIndex={-1}>
         <div className="wrap career-layout">
           <SectionHead eyebrow={<C k="about.history.eyebrow" />} title={<C k="about.history.title" />} />
           <ol className="timeline career-timeline">
@@ -70,7 +106,7 @@ export function AboutPage() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section" id="about-principles" tabIndex={-1}>
         <div className="wrap">
           <SectionHead eyebrow={<C k="about.principles.eyebrow" />} title={<C k="about.principles.title" />} />
           <div className="mvv">
@@ -82,17 +118,6 @@ export function AboutPage() {
               </article>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section className="section section-band">
-        <div className="wrap">
-          <SectionHead
-            eyebrow={<C k="about.skills.eyebrow" />}
-            title={<C k="about.skills.title" />}
-            note={<C k="about.skills.note" />}
-          />
-          <SkillTree />
         </div>
       </section>
 

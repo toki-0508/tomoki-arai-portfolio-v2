@@ -15,7 +15,7 @@ function ThemeToggle() {
   const toggle = () => {
     const next = theme === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = next;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#0e1222' : '#f4f5f9');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--paper').trim());
     try {
       localStorage.setItem('theme', next);
     } catch {
@@ -50,7 +50,7 @@ function Logo({ onRapidClicks }) {
   };
   return (
     <a href="#/" className="brand" onClick={handleClick} aria-label={t('layout.logo.label', { nameJa: PROFILE.nameJa })}>
-      <span className="brand-mark" aria-hidden="true">TA</span>
+      <span className="brand-mark" aria-hidden="true"><i className="maker-plus" /></span>
       <span className="brand-name">
         <span className="brand-ja"><S path="PROFILE.nameJa" /></span>
         <span className="brand-en"><S path="PROFILE.nameEn" /></span>
@@ -65,6 +65,7 @@ const isActive = (route, id) => route === id || route.startsWith(`${id}/`);
 export function Nav({ route }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const menuToggle = useRef(null);
   const [eggOrigin, setEggOrigin] = useState(null);
 
   useEffect(() => {
@@ -90,10 +91,17 @@ export function Nav({ route }) {
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
     if (!open) return undefined;
-    const onKey = (e) => e.key === 'Escape' && setOpen(false);
+    const background = document.querySelectorAll('main, .site-footer, .back-to-top, .skip-link');
+    background.forEach((element) => { element.inert = true; });
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return;
+      setOpen(false);
+      menuToggle.current?.focus();
+    };
     window.addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = '';
+      background.forEach((element) => { element.inert = false; });
       window.removeEventListener('keydown', onKey);
     };
   }, [open]);
@@ -132,6 +140,7 @@ export function Nav({ route }) {
             <button
               type="button"
               className={`icon-btn menu-btn ${open ? 'is-open' : ''}`}
+              ref={menuToggle}
               aria-label={open ? t('layout.menu.close') : t('layout.menu.open')}
               aria-expanded={open}
               aria-controls="mobile-menu"

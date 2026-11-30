@@ -9,56 +9,42 @@ import { DOWNLOADS, WORKS, featuredWorks } from '../content/loader.js';
 import { PROFILE } from '../content/site.js';
 import { C, S } from '../editor/index.jsx';
 
-// キャッチコピーは PROFILE.tagline から組み立てる(フッターや OG 画像と必ず一致させるため)。
-// 「、」の後ろで改行し、「好き」に手書きの下線を引く。
-function Tagline({ text }) {
-  // 正規表現の後読みは古い Safari で構文エラーになるため使わない
-  const parts = text.split('、');
-  const phrases = parts.map((part, i) => (i < parts.length - 1 ? `${part}、` : part)).filter(Boolean);
-  return phrases.map((phrase, i) => {
-    const at = phrase.indexOf('好き');
-    if (at < 0) return <span key={i} className="phrase">{phrase}</span>;
-    return (
-      <span key={i} className="phrase">
-        {phrase.slice(0, at)}
-        <span className="ink-mark">
-          好き
-          <svg viewBox="0 0 120 16" aria-hidden="true" focusable="false">
-            <path pathLength="1" d="M3 10.5C26 6 52 12.5 78 8.5S108 6 117 7" />
-          </svg>
-        </span>
-        {phrase.slice(at + 2)}
-      </span>
-    );
-  });
-}
-
 export function HomePage() {
   const featured = featuredWorks(3);
   const others = WORKS.filter((work) => !featured.includes(work));
+  const words = PROFILE.nameEn.trim().split(/\s+/);
 
   return (
     <Fragment>
       <section className="hero intro-band" aria-labelledby="hero-title">
         <div className="wrap hero-grid">
           <div className="hero-copy">
-            <p className="eyebrow intro-kicker"><C k="home.hero.eyebrow" vars={{ nameEn: PROFILE.nameEn }} /></p>
-            <h1 className="intro-title" id="hero-title">
-              <S path="PROFILE.tagline"><Tagline text={PROFILE.tagline} /></S>
+            <p className="eyebrow intro-kicker"><C k="home.hero.eyebrow" /></p>
+            <h1 className="studio-name" id="hero-title" lang="en">
+              <S path="PROFILE.nameEn">
+                {words.slice(0, -1).join(' ')}{words.length > 1 && ' '}
+                <span className="name-lockup">{words.at(-1)}<i className="maker-plus" aria-hidden="true" /></span>
+              </S>
             </h1>
+            <p className="hero-tagline"><S path="PROFILE.tagline" /></p>
             <p className="intro-lead">
               <C k="home.hero.lead" vars={{ affiliation: PROFILE.affiliation, nameJa: PROFILE.nameJa }} />
             </p>
             <div className="hero-actions">
               <Link to="/works" className="btn btn-primary">
                 <C k="home.hero.worksButton" />
-                <Icon.Arrow width={16} height={16} />
               </Link>
-              <Link to="/about" className="text-link"><C k="home.hero.profileLink" /><Icon.Arrow width={15} height={15} /></Link>
+              <Link to="/about" className="text-link"><C k="home.hero.profileLink" /></Link>
             </div>
           </div>
+          <Hero3D />
         </div>
-        <Hero3D />
+        <div className="hero-colophon">
+          <div className="wrap">
+            <span lang="en"><S path="PROFILE.fieldsEn" /></span>
+            <Link to="/about?section=skills" className="tree-shortcut"><Icon.Chip width={16} height={16} /><C k="about.skills.link" /></Link>
+          </div>
+        </div>
       </section>
 
       {featured.length > 0 && (
@@ -70,8 +56,8 @@ export function HomePage() {
               link={{ to: '/works', label: <C k="home.featured.link" /> }}
             />
             <div className="card-grid showcase-grid">
-              {featured.map((work, index) => (
-                <WorkCard key={work.id} work={work} number={String(index + 1).padStart(2, '0')} />
+              {featured.map((work) => (
+                <WorkCard key={work.id} work={work} featured />
               ))}
             </div>
           </div>
@@ -86,7 +72,7 @@ export function HomePage() {
               title={<C k="home.more.title" />}
               link={{ to: '/works', label: <C k="home.more.link" /> }}
             />
-            <WorkIndex works={others} />
+            <WorkIndex works={others.slice(0, 5)} />
           </div>
         </section>
       )}
