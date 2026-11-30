@@ -2,35 +2,34 @@
    デザイントークン
    色はすべてここで定義し、他のファイルは var() だけを参照する。
 
-   展示面には水色、作品と本文には白と黒、操作にはコントラストの高い青を使う。
-   スキルツリーの盤面は独立した配色を保つ。
+   コンセプト: 紙とインク
+   - 背景はわずかに青みのある紙の白、文字は墨に近い紺
+   - 操作には青、HomeとAboutの導入には緑がかった紙とインクを使う
    ============================================================ */
 
 :root {
   color-scheme: light;
 
   /* 紙と面 */
-  --paper: #ffffff;
+  --paper: #f4f5f9;
   --card: #ffffff;
-  --well: #edf1f4;
-  --intro-surface: #d9f2ff;
-  --intro-ink: #31516a;
-  --stage-ink: #101418;
-  --mark: #007ab5;
+  --well: #eaecf3;
+  --intro-surface: #f7f9f7;
+  --intro-ink: #315c50;
 
   /* 文字 */
-  --ink: #111519;
-  --pencil: #48545f;
-  --faint: #5e6b76;
+  --ink: #161b2e;
+  --pencil: #565e73;
+  --faint: #8a92a7;
 
   /* 線 */
-  --rule: #d9e0e5;
-  --rule-strong: #a9b6c0;
+  --rule: #e1e4ed;
+  --rule-strong: #c8cddb;
 
   /* インク(アクセント) */
-  --accent: #005e94;
-  --accent-strong: #003e65;
-  --accent-tint: #e2f4ff;
+  --accent: #3046d1;
+  --accent-strong: #2234ae;
+  --accent-tint: #e8ebfb;
   --on-accent: #ffffff;
 
   /* 状態 */
@@ -60,12 +59,11 @@
   --shadow-2: 0 18px 40px -22px rgb(22 27 46 / 0.35), 0 2px 6px -2px rgb(22 27 46 / 0.06);
 
   /* 形 */
-  --r-s: 4px;
-  --r-m: 6px;
-  --r-l: 8px;
-  --wrap: 1280px;
-  --header-h: 68px;
-  --font-display: 'Helvetica Neue', Arial, var(--font-sans);
+  --r-s: 8px;
+  --r-m: 14px;
+  --r-l: 22px;
+  --wrap: 1120px;
+  --header-h: 64px;
 
   /* 書体
      sans: 見出しと本文 / mono: 日付・技術名・ラベルなどのデータ */
@@ -78,25 +76,23 @@
 [data-theme='dark'] {
   color-scheme: dark;
 
-  --paper: #101214;
-  --card: #191c1f;
-  --well: #252a30;
-  --intro-surface: #1c262e;
-  --intro-ink: #c6dbe7;
-  --stage-ink: #f6f8fa;
-  --mark: #7ad1ff;
+  --paper: #0e1222;
+  --card: #151b30;
+  --well: #1a2138;
+  --intro-surface: #192222;
+  --intro-ink: #a9d3c5;
 
-  --ink: #f0f3f5;
-  --pencil: #bec7cf;
-  --faint: #9aa6af;
+  --ink: #e7eaf4;
+  --pencil: #a1a9c0;
+  --faint: #6b7490;
 
-  --rule: #383f45;
-  --rule-strong: #62707b;
+  --rule: #252d49;
+  --rule-strong: #364066;
 
-  --accent: #86d3ff;
-  --accent-strong: #b7e6ff;
-  --accent-tint: #203746;
-  --on-accent: #101820;
+  --accent: #8a9dff;
+  --accent-strong: #aab8ff;
+  --accent-tint: #1e2752;
+  --on-accent: #0e1222;
 
   --success: #4ade80;
   --danger: #fb923c;

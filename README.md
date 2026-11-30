@@ -17,9 +17,7 @@
 
 ### デザイン
 
-トップは「The Workbench / 新井智己の制作机」。本人のBlenderデスクにアプリとゲームの実画面、既存のマウスモデルを置いた展示です。モニターのマーカーは作品詳細、マウスは3Dビューアを開きます。画像を見ない場合も隣の作品目次で同じ操作ができます。Three.jsはビューアを開くまで読み込みません。白い誌面、黒い展示面、水色のマーカーを使い、作品自体の色は残します。[スキルツリー](https://tomoki-arai.vercel.app/#/about?section=skills)へはトップから直接移動できます。
-
-表紙画像は `public/images/workbench.webp`、作品とマーカーの対応は `src/components/WorkbenchCover.jsx`。構図や画面内容を変えるときはリポジトリ直下で `blender -b --disable-autoexec <デスクの.blend> -P scripts/art/render-workbench.py -- "$PWD/public/images/workbench.webp"` を実行します（Blender 5.1で確認）。元のモデルは保存しません。カメラを変えた場合は出力される正規化座標でマーカーも更新します。
+「紙とインク」がコンセプトです。操作には青を使い、トップとプロフィールの導入には緑がかった紙の色と共通のキャプションを使います。
 
 | 役割 | 書体 |
 |------|------|

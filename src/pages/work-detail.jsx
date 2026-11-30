@@ -65,46 +65,8 @@ export function WorkDetailPage({ id }) {
             <Icon.Back width={16} height={16} />
             <C k="work.back" />
           </Link>
-          <div className={`detail-intro${work.image ? ' has-visual' : ''}`}>
-            <div>
-              <h1 className="page-title"><F item={work} field="name" /></h1>
-              {work.summary && <p className="lead"><F item={work} field="summary" /></p>}
-            </div>
-            {work.image && (
-              <figure className="detail-visual-wrap">
-                <EditableImage item={work}>
-                  <button type="button" className="detail-visual" onClick={() => setZoomed(true)} aria-label={t('work.image.zoomLabel', { name: work.name })}>
-                    <Thumb src={work.image} alt={imageAlt} />
-                    <span className="zoom-hint" aria-hidden="true"><Icon.Zoom width={14} height={14} /><C k="work.image.zoomHint" /></span>
-                  </button>
-                </EditableImage>
-                {work.imageCaption && <figcaption className="detail-caption"><F item={work} field="imageCaption" /></figcaption>}
-              </figure>
-            )}
-            {(work.url || download?.file) && (
-              <div className="detail-actions">
-                {work.url && (
-                  <a href={work.url} target="_blank" rel="noreferrer" className="btn btn-primary page-head-action">
-                    <C k="work.openSite" />
-                    <Icon.External width={15} height={15} />
-                  </a>
-                )}
-                {download?.file && (
-                  <div className="work-download page-head-action">
-                    <div className="work-download-actions">
-                      <a href={download.file} download className="btn btn-primary">
-                        <Icon.Download width={16} height={16} />
-                        {download.downloadLabel ? <F item={download} field="downloadLabel" /> : <C k="common.download.button" />}
-                      </a>
-                      {download.guide && <a href={download.guide} className="text-link"><C k="common.download.guide" /><Icon.Arrow width={15} height={15} /></a>}
-                    </div>
-                    <p className="dl-spec">{[download.platform, download.size].filter(Boolean).join(' · ')}</p>
-                    {download.note && <p className="dl-note"><F item={download} field="note" /></p>}
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
+          <h1 className="page-title"><F item={work} field="name" /></h1>
+          {work.summary && <p className="lead"><F item={work} field="summary" /></p>}
           <CaseFacts work={work} />
 
           {/* 作品の基本情報は1行にまとめ、本文の前に一目で分かるようにする */}
@@ -113,10 +75,10 @@ export function WorkDetailPage({ id }) {
               <dt><C k="work.info.category" /></dt>
               <dd><CategoryLabel category={work.category} label={work.categoryLabel} /></dd>
             </div>
-            {work.date && <div>
+            <div>
               <dt><C k="work.info.date" /></dt>
               <dd><time dateTime={work.date}>{work.dateLabel}</time></dd>
-            </div>}
+            </div>
             {work.tags.length > 0 && (
               <div className="facts-wide">
                 <dt><C k="work.info.tech" /></dt>
@@ -143,8 +105,43 @@ export function WorkDetailPage({ id }) {
               </div>
             )}
           </dl>
+
+          {work.url && (
+            <a href={work.url} target="_blank" rel="noreferrer" className="btn btn-primary page-head-action">
+              <C k="work.openSite" />
+              <Icon.External width={15} height={15} />
+            </a>
+          )}
+          {download?.file && (
+            <div className="work-download page-head-action">
+              <div className="work-download-actions">
+                <a href={download.file} download className="btn btn-primary">
+                  <Icon.Download width={16} height={16} />
+                  {download.downloadLabel ? <F item={download} field="downloadLabel" /> : <C k="common.download.button" />}
+                </a>
+                {download.guide && <a href={download.guide} className="text-link"><C k="common.download.guide" /><Icon.Arrow width={15} height={15} /></a>}
+              </div>
+              <p className="dl-spec">{[download.platform, download.size].filter(Boolean).join(' · ')}</p>
+              {download.note && <p className="dl-note"><F item={download} field="note" /></p>}
+            </div>
+          )}
         </div>
       </header>
+
+      {work.image && (
+        <figure className="wrap detail-visual-wrap">
+          <EditableImage item={work}>
+            <button type="button" className="detail-visual" onClick={() => setZoomed(true)} aria-label={t('work.image.zoomLabel', { name: work.name })}>
+              <Thumb src={work.image} alt={imageAlt} />
+              <span className="zoom-hint" aria-hidden="true">
+                <Icon.Zoom width={14} height={14} />
+                <C k="work.image.zoomHint" />
+              </span>
+            </button>
+          </EditableImage>
+          {work.imageCaption && <figcaption className="detail-caption"><F item={work} field="imageCaption" /></figcaption>}
+        </figure>
+      )}
       {zoomed && <Lightbox src={work.image} alt={imageAlt} onClose={() => setZoomed(false)} />}
 
       {work.steps.length > 0 && (

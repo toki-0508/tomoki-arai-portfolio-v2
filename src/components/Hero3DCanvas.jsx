@@ -2,7 +2,6 @@ import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { asset } from '../asset.js';
 import { t } from '../content/copy.js';
 
@@ -15,8 +14,8 @@ import { t } from '../content/copy.js';
 // ============================================================
 
 const INITIAL_AZIMUTH_DEG = -140;
-const CAMERA_DISTANCE = 6.6;
-const CAMERA_HEIGHT = 3.4;
+const CAMERA_DISTANCE = 8.1;
+const CAMERA_HEIGHT = 2.8;
 
 function makeShadowTexture() {
   const size = 128;
@@ -34,15 +33,14 @@ function makeShadowTexture() {
   return texture;
 }
 
-export default function Hero3DCanvas({ onReady, controller, rotating }) {
+export default function Hero3DCanvas({ onReady }) {
   const mountRef = useRef(null);
-  const rotateRef = useRef(rotating);
-  useEffect(() => { rotateRef.current = rotating; }, [rotating]);
 
   useEffect(() => {
     const mount = mountRef.current;
     if (!mount) return;
 
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let width = mount.clientWidth || 480;
     let height = mount.clientHeight || 420;
 
@@ -68,16 +66,6 @@ export default function Hero3DCanvas({ onReady, controller, rotating }) {
 
     const disposables = [];
     let disposed = false;
-
-    // A neutral studio reflection makes the black shell and wheel legible in both themes.
-    const studio = new RoomEnvironment();
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const reflection = pmrem.fromScene(studio, 0.04);
-    scene.environment = reflection.texture;
-    scene.environmentIntensity = 0.65;
-    studio.dispose();
-    pmrem.dispose();
-    disposables.push(reflection);
 
     // 接地影: モデルの真下に置く半透明の円
     const shadowTexture = makeShadowTexture();
@@ -151,21 +139,14 @@ export default function Hero3DCanvas({ onReady, controller, rotating }) {
     controls.enableDamping = true;
     controls.dampingFactor = 0.08;
     controls.enablePan = false;
-    controls.minDistance = 5.7;
-    controls.maxDistance = 11;
-    controller.current = {
-      zoom(factor) {
-        const offset = camera.position.clone().sub(controls.target);
-        offset.setLength(THREE.MathUtils.clamp(offset.length() * factor, controls.minDistance, controls.maxDistance));
-        camera.position.copy(controls.target).add(offset);
-        controls.update();
-      },
-    };
+    controls.minDistance = 7;
+    controls.maxDistance = 13;
     controls.zoomSpeed = 0.7;
     controls.rotateSpeed = 0.8;
     controls.minPolarAngle = 0.95;
     controls.maxPolarAngle = 1.48;
-    controls.autoRotateSpeed = 0.65;
+    controls.autoRotate = !reduceMotion;
+    controls.autoRotateSpeed = 0.9;
 
     const grab = () => { renderer.domElement.style.cursor = 'grabbing'; };
     const release = () => { renderer.domElement.style.cursor = 'grab'; };
@@ -175,7 +156,6 @@ export default function Hero3DCanvas({ onReady, controller, rotating }) {
     let raf = 0;
     let visible = true;
     const tick = () => {
-      controls.autoRotate = rotateRef.current;
       controls.update();
       renderer.render(scene, camera);
       if (firstModelFrame) {
@@ -207,7 +187,6 @@ export default function Hero3DCanvas({ onReady, controller, rotating }) {
 
     return () => {
       disposed = true;
-      controller.current = null;
       stop();
       themeObserver.disconnect();
       io.disconnect();
@@ -225,7 +204,7 @@ export default function Hero3DCanvas({ onReady, controller, rotating }) {
       renderer.dispose();
       renderer.domElement.remove();
     };
-  }, [onReady, controller]);
+  }, [onReady]);
 
   return <div className="hero-canvas" ref={mountRef} />;
 }
