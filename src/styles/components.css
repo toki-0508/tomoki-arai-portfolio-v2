@@ -411,6 +411,13 @@
 
 /* Keep the actual project covers at a useful size, including the second and third selection. */
 .showcase-section { padding-block: 42px 66px; }
+.showcase-section .section-eyebrow {
+  font: .78rem/1.45 var(--font-mono);
+  color: var(--pencil); text-transform: uppercase;
+}
+.showcase-section .section-title {
+  color: var(--ink); font-size: 1.85rem;
+}
 .showcase-grid .work-card { border: 0; border-radius: 0; background: transparent; }
 .showcase-grid .work-card:hover { box-shadow: none; transform: none; }
 .showcase-grid .work-card-visual {

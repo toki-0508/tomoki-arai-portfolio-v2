@@ -1,51 +1,19 @@
 import { Fragment } from 'react';
 import { Icon } from '../components/Icon.jsx';
-import { Hero3D } from '../components/Hero3D.jsx';
+import { WorkbenchCover } from '../components/WorkbenchCover.jsx';
 import { WorkCard } from '../components/WorkCard.jsx';
 import { WorkIndex } from '../components/WorkIndex.jsx';
 import { DownloadRow } from '../components/DownloadRow.jsx';
 import { Link, SectionHead } from '../components/ui.jsx';
 import { DOWNLOADS, WORKS, featuredWorks } from '../content/loader.js';
-import { PROFILE } from '../content/site.js';
-import { C, S } from '../editor/index.jsx';
+import { C } from '../editor/index.jsx';
 
 export function HomePage() {
   const featured = featuredWorks(3);
   const others = WORKS.filter((work) => !featured.includes(work));
-  const words = PROFILE.nameEn.trim().split(/\s+/);
-
   return (
     <Fragment>
-      <section className="hero intro-band" aria-labelledby="hero-title">
-        <div className="wrap hero-grid">
-          <div className="hero-copy">
-            <p className="eyebrow intro-kicker"><C k="home.hero.eyebrow" /></p>
-            <h1 className="studio-name" id="hero-title" lang="en">
-              <S path="PROFILE.nameEn">
-                {words.slice(0, -1).join(' ')}{words.length > 1 && ' '}
-                <span className="name-lockup">{words.at(-1)}<i className="maker-plus" aria-hidden="true" /></span>
-              </S>
-            </h1>
-            <p className="hero-tagline"><S path="PROFILE.tagline" /></p>
-            <p className="intro-lead">
-              <C k="home.hero.lead" vars={{ affiliation: PROFILE.affiliation, nameJa: PROFILE.nameJa }} />
-            </p>
-            <div className="hero-actions">
-              <Link to="/works" className="btn btn-primary">
-                <C k="home.hero.worksButton" />
-              </Link>
-              <Link to="/about" className="text-link"><C k="home.hero.profileLink" /></Link>
-            </div>
-          </div>
-          <Hero3D />
-        </div>
-        <div className="hero-colophon">
-          <div className="wrap">
-            <span lang="en"><S path="PROFILE.fieldsEn" /></span>
-            <Link to="/about?section=skills" className="tree-shortcut"><Icon.Chip width={16} height={16} /><C k="about.skills.link" /></Link>
-          </div>
-        </div>
-      </section>
+      <WorkbenchCover />
 
       {featured.length > 0 && (
         <section className="section showcase-section">

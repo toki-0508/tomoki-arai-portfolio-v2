@@ -8,29 +8,8 @@
   border-bottom: 1px solid var(--rule);
 }
 
-/* The model and wordmark share one exhibition surface. Keep a stable stage
-   while the GLB loads so the poster and the controls never shift the layout. */
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-  align-items: stretch;
-  gap: 36px;
-}
-
-.hero-copy { padding-block: 44px 40px; }
-.hero-colophon { border-top: 1px solid color-mix(in srgb, var(--intro-ink) 26%, transparent); }
-.hero-colophon .wrap {
-  display: flex; align-items: center; justify-content: space-between;
-  flex-wrap: wrap; gap: 0 18px; min-height: 46px;
-  color: var(--intro-ink); font: .78rem/1.5 var(--font-mono);
-}
-.tree-shortcut {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
-  font: 700 .875rem/1.4 var(--font-sans); color: var(--stage-ink);
-}
-.tree-shortcut:hover { text-decoration: underline; text-underline-offset: 4px; }
 .intro-kicker { color: var(--intro-ink); }
-.hero .intro-kicker, .about-intro .intro-kicker {
+.about-intro .intro-kicker {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -42,28 +21,6 @@
   background: currentColor;
 }
 
-.studio-name {
-  margin: 24px 0 18px;
-  max-width: 5.2em;
-  font: 700 6.85rem/.84 var(--font-display);
-  color: var(--stage-ink);
-  letter-spacing: 0;
-  text-wrap: initial;
-  overflow-wrap: anywhere;
-}
-
-.name-lockup { white-space: nowrap; }
-.studio-name .maker-plus {
-  margin-inline-start: .08em;
-  width: .43em;
-  height: .43em;
-  vertical-align: .32em;
-  color: var(--mark);
-  animation: plus-settle .65s var(--ease-out) both;
-}
-@keyframes plus-settle { from { transform: rotate(-90deg) scale(.8); } }
-
-.hero-tagline { font-size: 1.43rem; font-weight: 700; }
 .intro-lead {
   max-width: 34em;
   margin-top: 12px;
@@ -71,17 +28,6 @@
   color: var(--pencil);
   text-wrap: pretty;
 }
-.hero .intro-lead { max-width: 29em; color: var(--intro-ink); }
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 24px;
-  margin-top: 22px;
-}
-.hero-actions .btn-primary { color: var(--intro-surface); background: var(--stage-ink); }
-.hero-actions .text-link { color: var(--stage-ink); text-decoration: underline; text-underline-offset: 5px; }
-
 .hero-visual {
   position: relative;
   isolation: isolate;
@@ -89,23 +35,6 @@
   color: var(--intro-ink);
   min-width: 0;
   --guide: color-mix(in srgb, currentColor 23%, transparent);
-}
-.hero-visual::before {
-  content: '';
-  position: absolute;
-  inset: 12% 2% 18%;
-  border: 1px solid var(--guide);
-  border-radius: 50%;
-  transform: rotate(-14deg);
-  pointer-events: none;
-}
-.hero-visual::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-block: 1px solid var(--guide);
-  background: repeating-linear-gradient(90deg, var(--guide) 0 1px, transparent 1px 18px) left top / 100% 5px no-repeat;
-  pointer-events: none;
 }
 .hero-poster {
   position: absolute;
@@ -183,26 +112,12 @@
   color: var(--stage-ink); font-weight: 700; font-size: .9rem;
 }
 .about-sections a:first-child, .about-sections a:hover { background: var(--stage-ink); color: var(--intro-surface); }
-@media (max-width: 1020px) {
-  .studio-name { font-size: 5.5rem; }
-  .hero-grid { gap: 18px; }
-}
 @media (max-width: 700px) {
-  .hero-grid { display: block; }
-  .hero-copy { padding: 28px 0 20px; }
-  .studio-name { max-width: none; margin: 18px 0 12px; font-size: 3.6rem; line-height: .98; }
-  .hero-tagline { font-size: 1.14rem; }
-  .hero .intro-lead { margin-top: 6px; }
-  .hero-actions { margin-top: 14px; }
-  .hero-visual { height: 270px; margin: 0 0 14px; }
   .hero-canvas { inset: 0 0 45px; }
   .hero-poster { height: calc(100% - 45px); }
-  .hero-visual::before { inset: 12% 8% 25%; }
   .hero-caption { bottom: 9px; }
   .model-controls { bottom: 6px; }
 }
-@media (max-width: 420px) { .studio-name { font-size: 3.1rem; } }
-@media (max-width: 374px) { .studio-name { font-size: 2.65rem; } }
 
 /* ---------- トップ: お問い合わせへの導線 ---------- */
 /* ライト・ダークのどちらでも同じ見え方になるよう、インクの淡い色を敷く */
@@ -989,11 +904,6 @@
     justify-content: flex-end;
   }
 
-  .hero-actions .btn {
-    min-height: 44px;
-    padding-inline: 14px;
-    font-size: 14px;
-  }
 
   .intro-title {
     font-size: 34px;
