@@ -45,7 +45,7 @@ export function WorkIndex({ works }) {
 
   return (
     <div className="work-index-wrap" onPointerEnter={preload}>
-      <ul className="work-index">
+      <ul className="work-index reveal">
         {works.map((work) => (
           <li key={work.id}>
             <Link
@@ -59,7 +59,9 @@ export function WorkIndex({ works }) {
               onMouseMove={move}
               onMouseLeave={() => setActive(null)}
             >
-              <time className="index-year" dateTime={work.date}>{work.date.slice(0, 4)}</time>
+              {work.date
+                ? <time className="index-year" dateTime={work.date}>{work.date.slice(0, 4)}</time>
+                : <span className="index-year" aria-hidden="true">—</span>}
               <span className="index-title"><F item={work} field="name" /></span>
               <span className="index-cat"><CategoryLabel category={work.category} label={work.categoryLabel} /></span>
               <span className="index-tech">{work.tags.slice(0, 3).join(' · ')}</span>

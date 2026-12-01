@@ -333,10 +333,29 @@
   transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s var(--ease-out);
 }
 
-.work-card:hover {
-  border-color: var(--rule-strong);
-  box-shadow: var(--shadow-2);
-  transform: translateY(-2px);
+/* タッチ端末ではタップのたびにホバーが残るので、マウスのときだけ持ち上げる */
+@media (hover: hover) and (pointer: fine) {
+  .work-card:hover {
+    border-color: var(--rule-strong);
+    box-shadow: var(--shadow-2);
+    transform: translateY(-2px);
+  }
+
+  .work-card:hover .thumb.is-loaded .thumb-main {
+    transform: scale(1.03);
+  }
+
+  .work-card:hover .work-card-title {
+    color: var(--accent);
+  }
+
+  .work-card:hover .work-card-heading svg {
+    transform: translateX(3px);
+  }
+}
+
+.work-card:focus-visible .work-card-title {
+  color: var(--accent);
 }
 
 .work-card-visual {
@@ -349,10 +368,6 @@
 .work-card-visual .thumb {
   position: absolute;
   inset: 0;
-}
-
-.work-card:hover .thumb.is-loaded .thumb-main {
-  transform: scale(1.03);
 }
 
 .work-card-body {
@@ -380,10 +395,7 @@
   flex: none;
   margin-top: 5px;
   color: var(--accent);
-}
-
-.work-card:hover .work-card-title {
-  color: var(--accent);
+  transition: transform var(--dur-ui) var(--ease-out);
 }
 
 .work-card-summary {
@@ -484,7 +496,7 @@
 
 .index-row {
   display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr) 6rem minmax(0, 15rem) 16px;
+  grid-template-columns: 4.5rem minmax(0, 1fr) 9.5rem minmax(0, 15rem) 16px;
   align-items: center;
   gap: 20px;
   padding: 18px 4px;
@@ -496,6 +508,11 @@
   font-size: 13px;
   letter-spacing: 0.04em;
   color: var(--pencil);
+  font-variant-numeric: tabular-nums;
+}
+
+.index-cat {
+  white-space: nowrap;
 }
 
 .index-title {
@@ -520,19 +537,26 @@
   transition: transform 0.2s var(--ease-out), color 0.2s;
 }
 
-.index-row:hover .index-title,
 .index-row:focus-visible .index-title {
   color: var(--accent);
 }
 
-.index-row:hover .index-arrow,
 .index-row:focus-visible .index-arrow {
   color: var(--accent);
   transform: translateX(3px);
 }
 
-/* 1行を指しているあいだは、ほかの行を少し下げて目線を集める */
 @media (hover: hover) and (pointer: fine) {
+  .index-row:hover .index-title {
+    color: var(--accent);
+  }
+
+  .index-row:hover .index-arrow {
+    color: var(--accent);
+    transform: translateX(3px);
+  }
+
+  /* 1行を指しているあいだは、ほかの行を少し下げて目線を集める */
   .work-index:hover .index-row:not(:hover) {
     opacity: 0.45;
   }
@@ -553,11 +577,20 @@
   box-shadow: var(--shadow-2);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.2s ease, transform 0.12s linear;
+  transition: opacity var(--dur-ui) var(--ease-out), transform 0.12s linear;
+}
+
+.index-preview img {
+  transform: scale(0.96);
+  transition: transform var(--dur-ui) var(--ease-out);
 }
 
 .index-preview.is-shown {
   opacity: 1;
+}
+
+.index-preview.is-shown img {
+  transform: none;
 }
 
 .index-preview img {
@@ -596,7 +629,7 @@
   font-size: 12.5px;
   letter-spacing: 0;
   color: var(--pencil);
-  transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+  transition: color var(--dur-ui) ease, border-color var(--dur-ui) ease, background-color var(--dur-ui) ease, transform var(--dur-press) var(--ease-out);
 }
 
 .filter:hover {
@@ -755,7 +788,7 @@
   font-size: 14px;
   font-weight: 700;
   color: var(--ink);
-  transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+  transition: border-color var(--dur-ui) ease, color var(--dur-ui) ease, background-color var(--dur-ui) ease, transform var(--dur-press) var(--ease-out);
 }
 
 .audio-btn svg {

@@ -69,7 +69,7 @@ export function HomePage() {
               title={<C k="home.featured.title" />}
               link={{ to: '/works', label: <C k="home.featured.link" /> }}
             />
-            <div className="card-grid showcase-grid">
+            <div className="card-grid showcase-grid reveal">
               {featured.map((work, index) => (
                 <WorkCard key={work.id} work={work} number={String(index + 1).padStart(2, '0')} />
               ))}
@@ -91,14 +91,14 @@ export function HomePage() {
         </section>
       )}
 
-      <section className="section">
+      <section className="section section-flush">
         <div className="wrap">
           <SectionHead
             eyebrow={<C k="home.downloads.eyebrow" />}
             title={<C k="home.downloads.title" />}
             link={{ to: '/downloads', label: <C k="home.downloads.link" /> }}
           />
-          <div className="dl-list">
+          <div className="dl-list reveal">
             {DOWNLOADS.slice(0, 3).map((file) => <DownloadRow key={file.id} file={file} compact />)}
           </div>
         </div>

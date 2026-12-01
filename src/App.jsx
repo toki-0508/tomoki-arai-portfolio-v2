@@ -10,6 +10,7 @@ import { workById } from './content/loader.js';
 import { NAV_LINKS, PROFILE } from './content/site.js';
 import { t } from './content/copy.js';
 import { EditorRoot } from './editor/index.jsx';
+import { useReveal } from './lib/reveal.js';
 
 // '#/works?cat=web' → '/works' のようにクエリを除いたパスを返す
 function getRoute() {
@@ -57,6 +58,8 @@ export function App() {
   useEffect(() => {
     document.title = titleFor(route);
   }, [route]);
+
+  useReveal(route);
 
   let page;
   if (route.startsWith('/works/')) page = <WorkDetailPage id={route.split('/').pop()} />;

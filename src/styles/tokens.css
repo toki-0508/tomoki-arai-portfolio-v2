@@ -70,7 +70,12 @@
   --font-sans: 'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', Meiryo, system-ui, sans-serif;
   --font-mono: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  /* 動きの基準(Emil Kowalski の animate スキルより)
+     ease-out: 出入りするもの / ease-in-out: 画面内で動くもの。UI で ease-in は使わない */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-press: 160ms;
+  --dur-ui: 200ms;
 }
 
 [data-theme='dark'] {
