@@ -6,8 +6,6 @@
   "layout.footerNav.label": "フッター",
   "layout.menu.open": "メニューを開く",
   "layout.menu.close": "メニューを閉じる",
-  "layout.theme.toDark": "ダークモードに切り替える",
-  "layout.theme.toLight": "ライトモードに切り替える",
   "layout.footer.desc": "{nameJa}のポートフォリオです。{fields}の作品と公開データを紹介しています。",
   "layout.footer.copyright": "© 2026 {nameEn}",
   "layout.backToTop": "ページの先頭へ戻る",

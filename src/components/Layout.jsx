@@ -7,30 +7,6 @@ import { NAV_LINKS, PROFILE } from '../content/site.js';
 import { t } from '../content/copy.js';
 import { C, S } from '../editor/index.jsx';
 
-// ---------- テーマ(ライト / ダーク) ----------
-// 初期値は index.html のインラインスクリプトが決める(ちらつき防止)。
-// ここではトグルと localStorage への保存だけを行う。
-function ThemeToggle() {
-  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'light');
-  const toggle = () => {
-    const next = theme === 'dark' ? 'light' : 'dark';
-    document.documentElement.dataset.theme = next;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#0e1222' : '#f4f5f9');
-    try {
-      localStorage.setItem('theme', next);
-    } catch {
-      /* 保存できない環境でも切り替え自体は続行する */
-    }
-    setTheme(next);
-  };
-  const label = theme === 'dark' ? t('layout.theme.toLight') : t('layout.theme.toDark');
-  return (
-    <button type="button" className="icon-btn" onClick={toggle} aria-label={label} title={label}>
-      {theme === 'dark' ? <Icon.Sun /> : <Icon.Moon />}
-    </button>
-  );
-}
-
 // ---------- ロゴ ----------
 // onRapidClicks を渡したときだけ連打を数える(トップページでのみ有効な隠し演出)
 function Logo({ onRapidClicks }) {
@@ -128,7 +104,6 @@ export function Nav({ route }) {
             ))}
           </nav>
           <div className="header-actions">
-            <ThemeToggle />
             <button
               type="button"
               className={`icon-btn menu-btn ${open ? 'is-open' : ''}`}

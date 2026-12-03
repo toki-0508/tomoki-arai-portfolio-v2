@@ -69,7 +69,7 @@ export default function Hero3DCanvas({ onReady }) {
 
     // 接地影: モデルの真下に置く半透明の円
     const shadowTexture = makeShadowTexture();
-    const shadowMaterial = new THREE.MeshBasicMaterial({ map: shadowTexture, transparent: true, depthWrite: false });
+    const shadowMaterial = new THREE.MeshBasicMaterial({ map: shadowTexture, transparent: true, opacity: 0.55, depthWrite: false });
     const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), shadowMaterial);
     shadow.rotation.x = -Math.PI / 2;
     shadow.visible = false;
@@ -121,17 +121,6 @@ export default function Hero3DCanvas({ onReady }) {
     const rim = new THREE.DirectionalLight(0xffffff, 0.9);
     rim.position.set(-2, 4, -7);
     scene.add(ambient, key, fill, rim);
-
-    const applyTheme = () => {
-      const dark = document.documentElement.dataset.theme === 'dark';
-      ambient.intensity = dark ? 0.9 : 0.5;
-      key.intensity = dark ? 1.4 : 1.1;
-      rim.intensity = dark ? 1.6 : 0.9;
-      shadowMaterial.opacity = dark ? 0.9 : 0.55;
-    };
-    applyTheme();
-    const themeObserver = new MutationObserver(applyTheme);
-    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
     const controls = new OrbitControls(camera, renderer.domElement);
     // OrbitControls sets touch-action: none by default; keep vertical page scrolling available.
@@ -188,7 +177,6 @@ export default function Hero3DCanvas({ onReady }) {
     return () => {
       disposed = true;
       stop();
-      themeObserver.disconnect();
       io.disconnect();
       ro.disconnect();
       controls.dispose();

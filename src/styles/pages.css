@@ -135,11 +135,6 @@
   mix-blend-mode: multiply;
 }
 
-[data-theme='dark'] .hero-poster {
-  border-radius: var(--r-s);
-  mix-blend-mode: normal;
-}
-
 .hero-canvas {
   position: absolute;
   inset: 0;
