@@ -1,8 +1,8 @@
 ---
 name: エレキギターの3Dモデル
-category: other
+category: 3d
 priority: 10
-tags: [Blender]
+tags: [Blender, 3DCG, モデリング]
 image: /images/projects/electric-guitar-model.jpg
 imageFit: contain
 imageAlt: 黒いエレキギターの3Dモデルを斜め上から見た図。弦、ピックアップ、ブリッジ、ペグが見える。

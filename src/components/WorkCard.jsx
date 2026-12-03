@@ -13,7 +13,7 @@ export function WorkCard({ work, number }) {
       <div className="work-card-body">
         <p className="meta">
           <CategoryLabel category={work.category} label={work.categoryLabel} />
-          <time dateTime={work.date}>{work.dateLabel}</time>
+          {work.date && <time dateTime={work.date}>{work.dateLabel}</time>}
         </p>
         <div className="work-card-heading">
           <h3 className="work-card-title"><F item={work} field="name" /></h3>

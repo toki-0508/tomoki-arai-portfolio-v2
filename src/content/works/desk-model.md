@@ -1,9 +1,9 @@
 ---
 name: 3Dデスク周りモデル
-category: other
+category: 3d
 priority: 11
 date: 2024-09
-tags: [Blender]
+tags: [Blender, 3DCG, モデリング]
 image: /images/projects/desk-model.png
 summary: Blenderで制作した、L字のゲーミングデスクとデュアルモニターの3Dモデルです。
 ---

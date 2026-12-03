@@ -13,11 +13,11 @@ const LABEL_KEYS = {
 
 const categories = (ids) => ids.map((id) => ({ id, label: t(LABEL_KEYS[id]) }));
 
-export const WORK_CATEGORIES = categories(['all', 'app', 'web', 'electronics', 'game', 'other']);
+export const WORK_CATEGORIES = categories(['all', 'app', 'web', '3d', 'electronics', 'game', 'other']);
 export const DOWNLOAD_CATEGORIES = categories(['all', 'app', '3d', 'electronics', 'other']);
 
 const LEGACY = {
-  work: new Map([['event', 'game'], ['3d', 'other']]),
+  work: new Map([['event', 'game']]),
   download: new Map([['sounds', 'other']]),
 };
 
