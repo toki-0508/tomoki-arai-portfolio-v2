@@ -6,18 +6,17 @@ const LABEL_KEYS = {
   app: 'common.category.app',
   web: 'common.category.web',
   electronics: 'common.category.electronics',
-  game: 'common.category.game',
   '3d': 'common.category.3d',
   other: 'common.category.other',
 };
 
 const categories = (ids) => ids.map((id) => ({ id, label: t(LABEL_KEYS[id]) }));
 
-export const WORK_CATEGORIES = categories(['all', 'app', 'web', '3d', 'electronics', 'game', 'other']);
+export const WORK_CATEGORIES = categories(['all', 'app', 'web', '3d', 'electronics', 'other']);
 export const DOWNLOAD_CATEGORIES = categories(['all', 'app', '3d', 'electronics', 'other']);
 
 const LEGACY = {
-  work: new Map([['event', 'game']]),
+  work: new Map(),
   download: new Map([['sounds', 'other']]),
 };
 

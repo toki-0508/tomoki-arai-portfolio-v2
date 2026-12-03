@@ -1,6 +1,6 @@
 ---
 name: AI方（あいかた）
-category: game
+category: app
 priority: 6
 date: 2026-10
 tags: [Unity, C#, 強化学習]

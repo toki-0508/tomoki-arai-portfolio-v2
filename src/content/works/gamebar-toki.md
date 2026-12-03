@@ -1,6 +1,6 @@
 ---
 name: ゲームバー toki
-category: game
+category: other
 date: 2026-10
 image: /images/projects/toki-gamebar.png
 imageFit: contain

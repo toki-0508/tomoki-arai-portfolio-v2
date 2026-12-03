@@ -64,7 +64,6 @@ const CATEGORY_ICONS = {
   app: Icon.Smartphone,
   '3d': Icon.Box,
   electronics: Icon.Chip,
-  game: Icon.Play,
   other: Icon.Spark,
 };
 

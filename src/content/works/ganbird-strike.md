@@ -1,6 +1,6 @@
 ---
 name: ガンバードストライク
-category: game
+category: app
 priority: 5
 date: 2026-10
 tags: [Python, Panda3D, MediaPipe, OpenCV]
