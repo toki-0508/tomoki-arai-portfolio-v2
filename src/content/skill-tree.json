@@ -88,8 +88,8 @@
     {
       "id": "tailwind-css",
       "name": "Tailwind CSS",
-      "x": 740,
-      "y": 540,
+      "x": 700,
+      "y": 500,
       "parent": "css",
       "branch": "web",
       "notable": false,
