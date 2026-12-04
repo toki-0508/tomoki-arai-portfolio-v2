@@ -170,6 +170,12 @@ export default async function handler(request, response) {
     return;
   }
 
+  // ブラウザは POST に必ず Origin を付ける。ほかのサイトや Origin のない送信は受け付けない
+  if (!ALLOWED_ORIGINS.has(origin)) {
+    sendJson(response, 403, { ok: false, message: 'このページからは送信できません。' });
+    return;
+  }
+
   let payload;
   try {
     payload = await readJsonBody(request);
