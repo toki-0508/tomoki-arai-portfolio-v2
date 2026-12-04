@@ -8,6 +8,26 @@ import { C, S } from '../editor/index.jsx';
 // 問い合わせ API の向き先。未設定なら同一オリジン(Vercel の /api/contact)。
 const API_BASE = import.meta.env.VITE_CONTACT_API_BASE || '';
 
+// 送信できたら、このブラウザからは 5 分あける(サーバー側でも同じ間隔で止める)
+const SEND_INTERVAL_MS = 5 * 60 * 1000;
+const LAST_SENT_KEY = 'contact:lastSentAt';
+
+function readLastSent() {
+  try {
+    return Number(localStorage.getItem(LAST_SENT_KEY)) || 0;
+  } catch {
+    return 0;
+  }
+}
+
+function rememberSent() {
+  try {
+    localStorage.setItem(LAST_SENT_KEY, String(Date.now()));
+  } catch {
+    /* 保存できない環境でも、サーバー側の制限は効く */
+  }
+}
+
 const TYPE_KEYS = ['contact.form.typeInternship', 'contact.form.typeRequest', 'contact.form.typeQuestion', 'contact.form.typeOther'];
 
 export function ContactPage() {
@@ -16,6 +36,11 @@ export function ContactPage() {
   const onSubmit = async (e) => {
     e.preventDefault();
     const form = e.currentTarget;
+    const waitMs = readLastSent() + SEND_INTERVAL_MS - Date.now();
+    if (waitMs > 0) {
+      setStatus({ state: 'error', message: t('contact.status.wait', { minutes: Math.ceil(waitMs / 60000) }) });
+      return;
+    }
     const payload = Object.fromEntries(new FormData(form).entries());
     setStatus({ state: 'sending', message: '' });
     try {
@@ -27,6 +52,7 @@ export function ContactPage() {
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
         form.reset();
+        rememberSent();
         setStatus({ state: 'done', message: t('contact.status.done') });
       } else {
         setStatus({ state: 'error', message: data.message || t('contact.status.error') });

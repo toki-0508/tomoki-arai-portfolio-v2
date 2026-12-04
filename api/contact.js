@@ -1,3 +1,5 @@
+import { claim, hashKey, normalizeMessage, release } from './_rate-limit.js';
+
 const CONTACT_TO_EMAIL = process.env.CONTACT_TO_EMAIL;
 const CONTACT_FROM_EMAIL = process.env.CONTACT_FROM_EMAIL || 'Portfolio Contact <onboarding@resend.dev>';
 const RESEND_API_URL = 'https://api.resend.com/emails';
@@ -5,6 +7,15 @@ const RESEND_API_URL = 'https://api.resend.com/emails';
 // この API を呼び出してよいオリジン。サイトと同じオリジン(本番の Vercel)だけを許可する。
 // (旧ドメインや GitHub Pages は本番 URL への転送のみで、フォームは置いていない)
 const ALLOWED_ORIGINS = new Set(['https://tomoki-arai.vercel.app']);
+
+// 同じ人(IP・メールアドレス)からの送信は 5 分あける。同じような内容は 1 時間受け付けない
+const SEND_INTERVAL_SECONDS = 5 * 60;
+const DUPLICATE_WINDOW_SECONDS = 60 * 60;
+
+const LIMIT_MESSAGES = {
+  DUPLICATE: '同じ内容のメッセージがすでに届いています。返信までお待ちください。',
+  TOO_SOON: '続けて送信できません。5分ほどあけてから、もう一度お試しください。',
+};
 
 const MAX_FIELD_LENGTHS = {
   name: 80,
@@ -107,6 +118,29 @@ function escapeHtml(value) {
     .replaceAll("'", '&#39;');
 }
 
+function clientIp(request) {
+  const forwarded = request.headers['x-forwarded-for'];
+  return request.headers['x-real-ip'] || (typeof forwarded === 'string' ? forwarded.split(',')[0].trim() : '') || 'unknown';
+}
+
+// 制限に引っかかったら、その理由のコードを返す。通ったら記録した鍵の一覧を返す
+async function claimSendSlots(request, fields) {
+  const limits = [
+    { code: 'DUPLICATE', key: `contact:message:${hashKey(normalizeMessage(fields.message))}`, seconds: DUPLICATE_WINDOW_SECONDS },
+    { code: 'TOO_SOON', key: `contact:ip:${hashKey(clientIp(request))}`, seconds: SEND_INTERVAL_SECONDS },
+    { code: 'TOO_SOON', key: `contact:email:${hashKey(fields.email.toLowerCase())}`, seconds: SEND_INTERVAL_SECONDS },
+  ];
+  const claimed = [];
+  for (const limit of limits) {
+    if (!(await claim(limit.key, limit.seconds))) {
+      await release(claimed);
+      return { ok: false, code: limit.code, retryAfter: limit.seconds };
+    }
+    claimed.push(limit.key);
+  }
+  return { ok: true, keys: claimed };
+}
+
 async function sendContactEmail(fields) {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey || !CONTACT_TO_EMAIL) {
@@ -190,9 +224,18 @@ export default async function handler(request, response) {
     return;
   }
 
+  const slots = await claimSendSlots(request, validation.fields);
+  if (!slots.ok) {
+    response.setHeader('Retry-After', String(slots.retryAfter));
+    sendJson(response, 429, { ok: false, code: slots.code, message: LIMIT_MESSAGES[slots.code] });
+    return;
+  }
+
   try {
     const result = await sendContactEmail(validation.fields);
     if (!result.ok) {
+      // 届かなかった送信は回数に数えない
+      await release(slots.keys);
       const message = result.code === 'MAIL_SERVICE_NOT_CONFIGURED'
         ? 'メール送信設定が未完了です。メールアプリから送信してください。'
         : 'メール送信に失敗しました。時間をおいて再度お試しください。';
@@ -202,6 +245,7 @@ export default async function handler(request, response) {
 
     sendJson(response, 200, { ok: true, message: 'お問い合わせを送信しました。' });
   } catch (error) {
+    await release(slots.keys);
     console.error('Contact API failed', error);
     sendJson(response, 500, { ok: false, message: 'メール送信中にエラーが発生しました。' });
   }

@@ -124,6 +124,7 @@
   "contact.form.sending": "送信しています…",
   "contact.status.done": "送信しました。内容を確認のうえ、ご連絡します。",
   "contact.status.error": "送信できませんでした。時間をおいてもう一度お試しいただくか、SNSからご連絡ください。",
+  "contact.status.wait": "続けて送信できません。あと{minutes}分ほどあけてから、もう一度お試しください。",
   "contact.status.networkError": "送信できませんでした。通信状況を確認するか、SNSからご連絡ください。",
   "contact.side.title": "SNS・活動リンク",
   "contact.side.text": "フォームが使えない場合は、Xからもご連絡いただけます。",
